@@ -1,0 +1,212 @@
+/* ============================================================================
+ * Smart Link & QR Menu Generator — Print Layouts
+ * Brand: A Biz Code Lab
+ * File: css/print.css
+ * Supports: Single large QR, 2-up, 4-up, 6-up, Table Tent, Order Receipt
+ * ============================================================================ */
+
+#printArea {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body.is-printing-qr > *:not(#printArea),
+  body.is-printing-receipt > *:not(#printArea) {
+    display: none !important;
+  }
+
+  body.is-printing-qr,
+  body.is-printing-receipt {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.is-printing-qr #printArea,
+  body.is-printing-receipt #printArea {
+    display: block !important;
+    width: 100%;
+    color: #000000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Grid Print Layouts */
+  .print-sheet {
+    display: grid;
+    gap: 10mm;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .print-sheet.layout-1 {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-top: 12mm;
+  }
+
+  .print-sheet.layout-2 {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14mm;
+  }
+
+  .print-sheet.layout-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8mm;
+  }
+
+  .print-sheet.layout-6 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6mm;
+  }
+
+  .print-qr-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+
+  .print-sheet.layout-1 .print-qr-card {
+    width: 160mm;
+    padding: 28px;
+    border-width: 2px;
+  }
+
+  .print-sheet.layout-1 .print-qr-card img,
+  .print-sheet.layout-1 .print-qr-card canvas {
+    width: 105mm !important;
+    height: 105mm !important;
+  }
+
+  .print-sheet.layout-2 .print-qr-card {
+    width: 145mm;
+    min-height: 120mm;
+  }
+
+  .print-sheet.layout-4 .print-qr-card img,
+  .print-sheet.layout-4 .print-qr-card canvas {
+    width: 58mm !important;
+    height: 58mm !important;
+  }
+
+  .print-sheet.layout-6 .print-qr-card {
+    padding: 12px;
+    min-height: 82mm;
+  }
+
+  .print-sheet.layout-6 .print-qr-card img,
+  .print-sheet.layout-6 .print-qr-card canvas {
+    width: 44mm !important;
+    height: 44mm !important;
+  }
+
+  /* Branded card style */
+  .print-qr-card.style-branded {
+    border: 3px solid #0f766e;
+    box-shadow: none;
+  }
+
+  .print-qr-brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .print-qr-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f766e;
+  }
+
+  .print-qr-instructions {
+    font-size: 0.85rem;
+    color: #475569;
+    max-width: 280px;
+  }
+
+  .print-qr-url {
+    font-size: 0.65rem;
+    color: #64748b;
+    word-break: break-all;
+  }
+
+  /* Table Tent (fold along dashed center line) */
+  .print-tent-page {
+    width: 100%;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-tent-half {
+    width: 160mm;
+    height: 128mm;
+    border: 1.5px solid #94a3b8;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .print-tent-half.flipped {
+    transform: rotate(180deg);
+  }
+
+  .print-tent-fold {
+    width: 160mm;
+    border-top: 1.5px dashed #64748b;
+    margin: 4mm 0;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #64748b;
+  }
+
+  /* Receipt */
+  .print-receipt {
+    width: 80mm;
+    margin: 0 auto;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #000;
+  }
+
+  .print-receipt h2 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .print-receipt hr {
+    border: none;
+    border-top: 1px dashed #000;
+    margin: 8px 0;
+  }
+
+  .print-receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
