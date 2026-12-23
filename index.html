@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Link &amp; QR Menu Generator — A Biz Code Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="landing-wrap">
+    <nav class="landing-nav">
+      <div class="brand-mark">
+        <div class="brand-logo-box" data-icon="qr-code"></div>
+        <div>
+          <div>Smart Link &amp; QR Menu</div>
+          <div class="text-xs text-muted" style="font-weight:500;">A Biz Code Lab</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <a href="menu.html" class="btn btn-secondary btn-sm">Customer Menu</a>
+        <a href="admin.html" class="btn btn-primary btn-sm">Admin Dashboard</a>
+      </div>
+    </nav>
+
+    <main class="landing-hero">
+      <div>
+        <span class="badge badge-primary mb-3">Zero Monthly Subscriptions • Static Hosting Ready</span>
+        <h1>Digital Menus, Price Lists &amp; QR Ordering Made Simple</h1>
+        <p class="lead">
+          Launch a fast, mobile-first menu or service price list powered by Google Sheets and GitHub Pages.
+          Generate branded table QR codes, accept orders directly, and manage everything from one clean dashboard.
+        </p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="menu.html" class="btn btn-primary btn-lg">
+            <span data-icon="utensils"></span>
+            <span>Open Customer Menu</span>
+          </a>
+          <a href="admin.html" class="btn btn-secondary btn-lg">
+            <span data-icon="layout-dashboard"></span>
+            <span>Open Admin Dashboard</span>
+          </a>
+        </div>
+        <div class="flex gap-3 flex-wrap mt-4 text-xs text-muted">
+          <span>Demo table link: <a href="menu.html?table=1" style="text-decoration:underline;color:var(--primary);">menu.html?table=1</a></span>
+          <span>•</span>
+          <span>Built for cafes, restaurants, salons, barbershops &amp; repair shops</span>
+        </div>
+      </div>
+
+      <div class="landing-card-grid">
+        <div class="landing-feature">
+          <div class="landing-feature-icon" data-icon="qr-code"></div>
+          <h3>QR Code Studio</h3>
+          <p>Generate custom &amp; table-specific QR codes with PNG/SVG export and printable tent cards.</p>
+        </div>
+        <div class="landing-feature">
+          <div class="landing-feature-icon" data-icon="shopping-bag"></div>
+          <h3>Cart &amp; Ordering</h3>
+          <p>Dine-in, takeaway &amp; delivery checkout with table auto-fill and order status lookup.</p>
+        </div>
+        <div class="landing-feature">
+          <div class="landing-feature-icon" data-icon="globe"></div>
+          <h3>6 Languages &amp; RTL</h3>
+          <p>Built-in English, Urdu (RTL), Arabic (RTL), Spanish, French, and German support.</p>
+        </div>
+        <div class="landing-feature">
+          <div class="landing-feature-icon" data-icon="database"></div>
+          <h3>Google Sheets Backend</h3>
+          <p>Own your data with our ready-to-deploy Apps Script API and automatic database setup.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <strong>Smart Link &amp; QR Menu Generator</strong> • Commercial Digital Product by <strong>A Biz Code Lab</strong>
+    </footer>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function () { SLQR_ICONS.hydrate(); });</script>
+</body>
+</html>
